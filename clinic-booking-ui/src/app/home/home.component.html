@@ -1,0 +1,56 @@
+<div class="mt-4">
+    <div class="row mb-3">
+        <div class="col-md-8">
+            <h3 class="mb-0">Hệ thống đặt lịch khám</h3>
+            <p class="text-muted mb-1">Clinic Booking</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <a class="btn btn-outline-primary me-2" routerLink="/login" *ngIf="!authService.currentUser">
+                Đăng nhập
+            </a>
+            <a class="btn btn-primary" routerLink="/customer/book" *ngIf="authService.currentUser?.role === 'CUSTOMER'">
+                Đặt lịch khám ngay
+            </a>
+        </div>
+    </div>
+
+    <div class="card card-shadow mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-3">Chuyên khoa nổi bật</h5>
+
+            <div *ngIf="loading" class="text-center py-4">
+                <div class="spinner-border"></div>
+            </div>
+
+            <div class="row g-3" *ngIf="!loading">
+                <div class="col-md-4" *ngFor="let d of departments">
+                    <div class="card h-100 department-card">
+
+                        <!-- Ảnh chuyên khoa -->
+                        <div class="dept-image-wrapper">
+                            <img
+                                    [src]="d.imageUrl || 'assets/images/default-department.jpg'"
+                                    alt="Ảnh chuyên khoa"
+                                    class="dept-image"
+                            />
+                        </div>
+
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">{{ d.name }}</h5>
+                            <p class="card-text text-muted flex-grow-1">
+                                {{ d.description || 'Chuyên khoa tiêu chuẩn, đội ngũ bác sĩ nhiều kinh nghiệm.' }}
+                            </p>
+                            <button class="btn btn-sm btn-outline-primary mt-auto" (click)="goToDepartment(d)">
+                                Xem chi tiết & đặt lịch
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div *ngIf="departments.length === 0 && !loading" class="text-muted">
+                    Chưa có dữ liệu chuyên khoa. Hãy đăng nhập Admin để thêm mới.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,37 @@
+<div class="mt-4">
+  <h4 class="mb-3">Lịch sử đặt lịch khám</h4>
+
+  <div class="card card-shadow">
+    <div class="card-body">
+      <div *ngIf="loading" class="text-center py-3">
+        <div class="spinner-border spinner-border-sm"></div>
+      </div>
+
+      <div class="table-responsive" *ngIf="!loading">
+        <table class="table table-sm align-middle">
+          <thead class="table-light">
+          <tr>
+            <th>Ngày khám</th>
+            <th>Giờ</th>
+            <th>Bác sĩ</th>
+            <th>Gói khám</th>
+            <th>Trạng thái</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let a of appointments">
+            <td>{{ a.appointmentDate }}</td>
+            <td>{{ a.appointmentTime }}</td>
+            <td>{{ a.doctorName }}</td>
+            <td>{{ a.examPackageName }}</td>
+            <td><span class="badge bg-secondary">{{ a.status }}</span></td>
+          </tr>
+          <tr *ngIf="appointments.length === 0">
+            <td colspan="5" class="text-center text-muted py-3">Chưa có lịch khám nào.</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

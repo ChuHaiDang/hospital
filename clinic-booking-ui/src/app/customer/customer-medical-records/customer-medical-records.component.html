@@ -1,0 +1,35 @@
+<div class="mt-4">
+  <h4 class="mb-3">Hồ sơ bệnh án của tôi</h4>
+
+  <div class="card card-shadow">
+    <div class="card-body">
+      <div *ngIf="loading" class="text-center py-3">
+        <div class="spinner-border spinner-border-sm"></div>
+      </div>
+
+      <div class="table-responsive" *ngIf="!loading">
+        <table class="table table-sm align-middle">
+          <thead class="table-light">
+          <tr>
+            <th>Ngày khám</th>
+            <th>Chẩn đoán</th>
+            <th>Điều trị</th>
+            <th>Ghi chú bác sĩ</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let r of records">
+            <td>{{ r.visitDate }}</td>
+            <td>{{ r.diagnosis }}</td>
+            <td>{{ r.treatment }}</td>
+            <td>{{ r.doctorNote }}</td>
+          </tr>
+          <tr *ngIf="records.length === 0">
+            <td colspan="4" class="text-center text-muted py-3">Chưa có hồ sơ bệnh án.</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

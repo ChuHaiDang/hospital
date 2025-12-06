@@ -1,0 +1,81 @@
+<div class="mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Quản lý gói khám</h4>
+    <button class="btn btn-primary btn-sm" (click)="startCreate()">+ Thêm gói khám</button>
+  </div>
+
+  <div class="card card-shadow mb-3">
+    <div class="card-body">
+      <h5 class="card-title mb-3">{{ editing ? 'Cập nhật' : 'Thêm mới' }} gói khám</h5>
+
+      <div class="row g-2">
+        <div class="col-md-4">
+          <label class="form-label">Tên gói khám</label>
+          <input class="form-control" [(ngModel)]="form.name" name="name">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Chuyên khoa</label>
+          <select class="form-select" [(ngModel)]="form.departmentId" name="departmentId">
+            <option *ngFor="let d of departments" [value]="d.id">{{ d.name }}</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Giá</label>
+          <input type="number" class="form-control" [(ngModel)]="form.price" name="price">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Mô tả</label>
+          <input class="form-control" [(ngModel)]="form.description" name="description">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Mô tả lịch khám</label>
+          <input class="form-control" [(ngModel)]="form.scheduleDescription" name="scheduleDescription">
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <button class="btn btn-success btn-sm me-2" (click)="save()">Lưu</button>
+        <button class="btn btn-outline-secondary btn-sm" (click)="startCreate()">Làm mới</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-shadow">
+    <div class="card-body">
+      <h5 class="card-title mb-3">Danh sách gói khám</h5>
+
+      <div *ngIf="loading" class="text-center py-3">
+        <div class="spinner-border spinner-border-sm"></div>
+      </div>
+
+      <div class="table-responsive" *ngIf="!loading">
+        <table class="table table-sm align-middle">
+          <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Tên gói khám</th>
+            <th>Chuyên khoa</th>
+            <th>Giá</th>
+            <th style="width:120px;"></th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let p of packages; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.departmentName }}</td>
+            <td>{{ p.price | number }} đ</td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-outline-primary me-1" (click)="startEdit(p)">Sửa</button>
+              <button class="btn btn-sm btn-outline-danger" (click)="delete(p)">Xoá</button>
+            </td>
+          </tr>
+          <tr *ngIf="packages.length === 0">
+            <td colspan="5" class="text-center text-muted py-3">Chưa có gói khám.</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

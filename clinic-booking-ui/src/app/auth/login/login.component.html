@@ -1,0 +1,39 @@
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card card-shadow mt-4">
+      <div class="card-body p-4">
+        <h4 class="mb-3 text-center">Đăng nhập</h4>
+        <p class="text-muted small text-center mb-4">
+          Demo: <code>customer1@clinic.com / 123456</code> hoặc <code>doctorA@clinic.com / 123456</code>
+        </p>
+
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" formControlName="email" placeholder="you@example.com">
+            <div *ngIf="form.controls.email.touched && form.controls.email.invalid" class="text-danger small mt-1">
+              Email không hợp lệ
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Mật khẩu</label>
+            <input type="password" class="form-control" formControlName="password" placeholder="••••••••">
+            <div *ngIf="form.controls.password.touched && form.controls.password.invalid" class="text-danger small mt-1">
+              Vui lòng nhập mật khẩu
+            </div>
+          </div>
+
+          <div *ngIf="error" class="alert alert-danger py-2 small">
+            {{ error }}
+          </div>
+
+          <button class="btn btn-primary w-100" type="submit" [disabled]="loading">
+            <span *ngIf="!loading">Đăng nhập</span>
+            <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+.department-card {
+  overflow: hidden;
+  border-radius: 12px;
+  transition: all 0.25s ease;
+}
+
+.department-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.dept-image-wrapper {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  background: #f7f7f7;
+}
+
+.dept-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.3s ease;
+}
+
+.department-card:hover .dept-image {
+  transform: scale(1.05);
+}

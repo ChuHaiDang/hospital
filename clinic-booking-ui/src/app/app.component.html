@@ -1,0 +1,65 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">Clinic Booking</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home" routerLinkActive="active">Trang chủ</a>
+        </li>
+
+        <li class="nav-item dropdown" *ngIf="isLoggedIn && hasRole('ADMIN')">
+          <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">Quản trị</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/admin/analys-admin">Phân tích dữ liệu</a></li>
+            <li><a class="dropdown-item" routerLink="/admin/dashboard">Quản lí</a></li>
+            <li><a class="dropdown-item" routerLink="/admin/accounts">Tài khoản</a></li>
+            <li><a class="dropdown-item" routerLink="/admin/departments">Chuyên khoa</a></li>
+            <li><a class="dropdown-item" routerLink="/admin/doctors">Bác sĩ</a></li>
+            <li><a class="dropdown-item" routerLink="/admin/exam-packages">Gói khám</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown" *ngIf="isLoggedIn && hasRole('CUSTOMER')">
+          <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">Khách hàng</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/customer/home">Trang KH</a></li>
+            <li><a class="dropdown-item" routerLink="/customer/book">Đặt lịch khám</a></li>
+            <li><a class="dropdown-item" routerLink="/customer/appointments">Lịch sử đặt lịch</a></li>
+            <li><a class="dropdown-item" routerLink="/customer/records">Hồ sơ bệnh án</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item" *ngIf="isLoggedIn && hasRole('DOCTOR')">
+          <a class="nav-link" routerLink="/doctor/schedule">Lịch khám của tôi</a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item" *ngIf="!isLoggedIn">
+          <a class="btn btn-outline-primary btn-sm" routerLink="/login">Đăng nhập</a>
+        </li>
+        <li class="nav-item dropdown" *ngIf="isLoggedIn">
+          <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">
+            {{ currentUser?.fullName }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item" (click)="logout()">Đăng xuất</button></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <router-outlet></router-outlet>
+</div>
+
+<footer class="bg-light border-top py-2 text-center small text-muted mt-4">
+  © {{ currentYear }} Clinic Booking - Chu Hải Đăng
+</footer>

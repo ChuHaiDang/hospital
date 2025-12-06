@@ -1,0 +1,62 @@
+version: "3.9"
+
+services:
+
+  db:
+    image: mysql:8.0
+    container_name: clinic-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: clinic_booking
+      MYSQL_USER: clinic
+      MYSQL_PASSWORD: clinic
+    ports:
+      - "3307:3306"
+    volumes:
+      - clinic-mysql-data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      retries: 10
+    networks:
+      - clinic-net
+
+  backend:
+    build: ./clinic-booking
+    container_name: clinic-backend
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: clinic_booking
+      DB_USER: clinic
+      DB_PASSWORD: clinic
+    ports:
+      - "8080:8080"
+    networks:
+      - clinic-net
+
+  frontend:
+    build: ./clinic-booking-ui
+    container_name: clinic-frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "4200:4200"
+    environment:
+      # gửi API về backend
+      NG_CLI_ANALYTICS: "false"
+    networks:
+      - clinic-net
+
+networks:
+  clinic-net:
+
+volumes:
+  clinic-mysql-data:

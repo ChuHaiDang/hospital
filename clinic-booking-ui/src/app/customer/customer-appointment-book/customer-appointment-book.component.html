@@ -1,0 +1,64 @@
+<div class="mt-4">
+  <h4 class="mb-3">Đặt lịch khám</h4>
+
+  <div class="card card-shadow">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Chuyên khoa</label>
+          <select class="form-select" [(ngModel)]="selectedDepartmentId" (change)="onDepartmentChange()">
+            <option [ngValue]="undefined">-- Chọn chuyên khoa --</option>
+            <option *ngFor="let d of departments" [ngValue]="d.id">{{ d.name }}</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Bác sĩ</label>
+          <select class="form-select" [(ngModel)]="selectedDoctorId">
+            <option [ngValue]="undefined">-- Chọn bác sĩ --</option>
+            <option *ngFor="let d of doctors" [ngValue]="d.id">{{ d.fullName }}</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Gói khám</label>
+          <select class="form-select" [(ngModel)]="selectedPackageId">
+            <option [ngValue]="undefined">-- Chọn gói khám --</option>
+            <option *ngFor="let p of packages" [ngValue]="p.id">
+              {{ p.name }} ({{ p.price | number }} đ)
+            </option>
+          </select>
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Ngày khám</label>
+          <input type="date" class="form-control" [(ngModel)]="date">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Giờ khám</label>
+          <input type="time" class="form-control" [(ngModel)]="time">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Hình thức thanh toán</label>
+          <select class="form-select" [(ngModel)]="paymentMethod">
+            <option value="CASH">Tiền mặt</option>
+            <option value="BANK_TRANSFER">Chuyển khoản</option>
+            <option value="ONLINE">Online</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Ghi chú</label>
+          <input class="form-control" [(ngModel)]="note">
+        </div>
+      </div>
+
+      <div *ngIf="error" class="alert alert-danger py-2 small mt-3">{{ error }}</div>
+      <div *ngIf="message" class="alert alert-success py-2 small mt-3">{{ message }}</div>
+
+      <div class="mt-3">
+        <button class="btn btn-primary" (click)="submit()" [disabled]="loading">
+          <span *ngIf="!loading">Xác nhận đặt lịch</span>
+          <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

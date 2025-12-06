@@ -1,0 +1,49 @@
+body {
+  background-color: #f5f6f8;
+}
+
+.card-shadow {
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  border-radius: 0.5rem;
+}
+
+.navbar-brand {
+  font-weight: 600;
+}
+
+.badge {
+  font-weight: 500;
+}
+
+/* Card chuyên khoa – dùng chung toàn hệ thống */
+.department-card {
+    overflow: hidden;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+    border: 1px solid #e5e5e5;
+}
+
+.department-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+/* Wrapper cho hình dạng cover */
+.dept-image-wrapper {
+    width: 100%;
+    height: 170px;
+    overflow: hidden;
+    background: #f0f0f0;
+    border-bottom: 1px solid #eee;
+}
+
+.dept-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.3s ease;
+}
+
+.department-card:hover .dept-image {
+    transform: scale(1.05);
+}

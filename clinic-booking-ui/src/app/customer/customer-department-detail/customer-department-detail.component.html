@@ -1,0 +1,70 @@
+<div class="mt-4" *ngIf="department">
+  <h4 class="mb-1">{{ department.name }}</h4>
+  <p class="text-muted mb-3">{{ department.description }}</p>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="card card-shadow h-100">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Danh sách bác sĩ</h5>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle">
+              <thead class="table-light">
+              <tr>
+                <th>Họ tên</th>
+                <th>Điện thoại</th>
+                <th></th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr *ngFor="let d of doctors">
+                <td>{{ d.fullName }}</td>
+                <td>{{ d.phone }}</td>
+                <td class="text-end">
+                  <button class="btn btn-sm btn-outline-primary" (click)="book(packages[0], d)" [disabled]="!packages.length">
+                    Đặt lịch
+                  </button>
+                </td>
+              </tr>
+              <tr *ngIf="doctors.length === 0">
+                <td colspan="3" class="text-center text-muted py-3">Chưa có bác sĩ.</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card card-shadow h-100">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Gói khám</h5>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle">
+              <thead class="table-light">
+              <tr>
+                <th>Tên gói</th>
+                <th>Giá</th>
+                <th></th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr *ngFor="let p of packages">
+                <td>{{ p.name }}</td>
+                <td>{{ p.price | number }} đ</td>
+                <td class="text-end">
+                  <button class="btn btn-sm btn-outline-primary" (click)="book(p)">Đặt lịch</button>
+                </td>
+              </tr>
+              <tr *ngIf="packages.length === 0">
+                <td colspan="3" class="text-center text-muted py-3">Chưa có gói khám.</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
